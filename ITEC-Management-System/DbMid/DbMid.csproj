@@ -1,0 +1,1189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{5317462A-9879-4E7B-A4AD-205FBF4B81AE}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>DbMid</RootNamespace>
+    <AssemblyName>DbMid</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BCrypt.Net-Next, Version=4.0.3.0, Culture=neutral, PublicKeyToken=1e11be04b6288443, processorArchitecture=MSIL">
+      <HintPath>..\packages\BCrypt.Net-Next.4.0.3\lib\net472\BCrypt.Net-Next.dll</HintPath>
+    </Reference>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>..\packages\BouncyCastle.Cryptography.2.3.1\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Protobuf, Version=3.26.1.0, Culture=neutral, PublicKeyToken=a7d26565bac4d604, processorArchitecture=MSIL">
+      <HintPath>..\packages\Google.Protobuf.3.26.1\lib\net45\Google.Protobuf.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4, Version=1.3.8.0, Culture=neutral, PublicKeyToken=2186fa9121ef231d, processorArchitecture=MSIL">
+      <HintPath>..\packages\K4os.Compression.LZ4.1.3.8\lib\net462\K4os.Compression.LZ4.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4.Streams, Version=1.3.8.0, Culture=neutral, PublicKeyToken=2186fa9121ef231d, processorArchitecture=MSIL">
+      <HintPath>..\packages\K4os.Compression.LZ4.Streams.1.3.8\lib\net462\K4os.Compression.LZ4.Streams.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Hash.xxHash, Version=1.0.8.0, Culture=neutral, PublicKeyToken=32cd54395057cec3, processorArchitecture=MSIL">
+      <HintPath>..\packages\K4os.Hash.xxHash.1.0.8\lib\net462\K4os.Hash.xxHash.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=5.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.5.0.0\lib\net461\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Common, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.DataVisualization, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.DataVisualization.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Design, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.ProcessingObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ReportingServices.ReportViewerControl.Winforms.150.1652.0\lib\net40\Microsoft.ReportViewer.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.SqlServer.Types, Version=14.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.SqlServer.Types.14.0.314.76\lib\net40\Microsoft.SqlServer.Types.dll</HintPath>
+    </Reference>
+    <Reference Include="MySql.Data, Version=9.2.0.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
+      <HintPath>..\packages\MySql.Data.9.2.0\lib\net462\MySql.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Configuration.ConfigurationManager, Version=8.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Configuration.ConfigurationManager.8.0.0\lib\net462\System.Configuration.ConfigurationManager.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=8.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.8.0.1\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Pipelines, Version=5.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Pipelines.5.0.2\lib\net461\System.IO.Pipelines.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="ZstdSharp, Version=0.8.0.0, Culture=neutral, PublicKeyToken=8d151af33a4ad5cf, processorArchitecture=MSIL">
+      <HintPath>..\packages\ZstdSharp.Port.0.8.0\lib\net462\ZstdSharp.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BL\Committee.cs" />
+    <Compile Include="BL\CommitteeReport.cs" />
+    <Compile Include="BL\Committe_Member.cs" />
+    <Compile Include="BL\EventReport.cs" />
+    <Compile Include="BL\Event_Participant.cs" />
+    <Compile Include="BL\Event_Results.cs" />
+    <Compile Include="BL\Finance.cs" />
+    <Compile Include="BL\FinanceReport.cs" />
+    <Compile Include="BL\LoggedInUser.cs" />
+    <Compile Include="BL\Participant.cs" />
+    <Compile Include="BL\ParticipantReport.cs" />
+    <Compile Include="BL\ResultReport.cs" />
+    <Compile Include="BL\Sponsor.cs" />
+    <Compile Include="BL\Status.cs" />
+    <Compile Include="BL\Team.cs" />
+    <Compile Include="BL\Team_Participant.cs" />
+    <Compile Include="DatabaseHelper.cs" />
+    <Compile Include="BL\Duty.cs" />
+    <Compile Include="BL\DutyStatus.cs" />
+    <Compile Include="BL\Edition.cs" />
+    <Compile Include="BL\Event.cs" />
+    <Compile Include="BL\Vendor.cs" />
+    <Compile Include="Reports\Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Form2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\Form2.Designer.cs">
+      <DependentUpon>Form2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Form3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\Form3.Designer.cs">
+      <DependentUpon>Form3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Form4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\Form4.Designer.cs">
+      <DependentUpon>Form4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Form5.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\Form5.Designer.cs">
+      <DependentUpon>Form5.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SqlServerTypes\Loader.cs" />
+    <Compile Include="UI\AF1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF1.Designer.cs">
+      <DependentUpon>AF1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF2.Designer.cs">
+      <DependentUpon>AF2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF2M5.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF2M5.Designer.cs">
+      <DependentUpon>AF2M5.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF3.Designer.cs">
+      <DependentUpon>AF3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF4.Designer.cs">
+      <DependentUpon>AF4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF5.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF5.Designer.cs">
+      <DependentUpon>AF5.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF6.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF6.Designer.cs">
+      <DependentUpon>AF6.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF6M1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF6M1.Designer.cs">
+      <DependentUpon>AF6M1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF6M2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF6M2.Designer.cs">
+      <DependentUpon>AF6M2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF6M3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF6M3.Designer.cs">
+      <DependentUpon>AF6M3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF6M4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF6M4.Designer.cs">
+      <DependentUpon>AF6M4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF6M5.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF6M5.Designer.cs">
+      <DependentUpon>AF6M5.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF7.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF7.Designer.cs">
+      <DependentUpon>AF7.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF8.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF8.Designer.cs">
+      <DependentUpon>AF8.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF9.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF9.Designer.cs">
+      <DependentUpon>AF9.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FF1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FF1.Designer.cs">
+      <DependentUpon>FF1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FF1M1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FF1M1.Designer.cs">
+      <DependentUpon>FF1M1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FF1M2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FF1M2.Designer.cs">
+      <DependentUpon>FF1M2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FF1M3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FF1M3.Designer.cs">
+      <DependentUpon>FF1M3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FF1M4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FF1M4.Designer.cs">
+      <DependentUpon>FF1M4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FF1M5.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FF1M5.Designer.cs">
+      <DependentUpon>FF1M5.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FF1M6.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FF1M6.Designer.cs">
+      <DependentUpon>FF1M6.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FF1M7.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FF1M7.Designer.cs">
+      <DependentUpon>FF1M7.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FF1M8.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FF1M8.Designer.cs">
+      <DependentUpon>FF1M8.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FF3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FF3.Designer.cs">
+      <DependentUpon>FF3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FF3M1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FF3M1.Designer.cs">
+      <DependentUpon>FF3M1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FF3M2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FF3M2.Designer.cs">
+      <DependentUpon>FF3M2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FF3M3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FF3M3.Designer.cs">
+      <DependentUpon>FF3M3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FF3M4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FF3M4.Designer.cs">
+      <DependentUpon>FF3M4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FF3M5.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FF3M5.Designer.cs">
+      <DependentUpon>FF3M5.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SF1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\SF1.Designer.cs">
+      <DependentUpon>SF1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SF2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\SF2.Designer.cs">
+      <DependentUpon>SF2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SF2M1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\SF2M1.Designer.cs">
+      <DependentUpon>SF2M1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SF2M2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\SF2M2.Designer.cs">
+      <DependentUpon>SF2M2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SF2M3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\SF2M3.Designer.cs">
+      <DependentUpon>SF2M3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SF2M4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\SF2M4.Designer.cs">
+      <DependentUpon>SF2M4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SF3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\SF3.Designer.cs">
+      <DependentUpon>SF3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SF3M1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\SF3M1.Designer.cs">
+      <DependentUpon>SF3M1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SF3M2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\SF3M2.Designer.cs">
+      <DependentUpon>SF3M2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SF3M3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\SF3M3.Designer.cs">
+      <DependentUpon>SF3M3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SF3M4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\SF3M4.Designer.cs">
+      <DependentUpon>SF3M4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SponsorForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\SponsorForm.Designer.cs">
+      <DependentUpon>SponsorForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StF1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StF1.Designer.cs">
+      <DependentUpon>StF1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StF1M1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StF1M1.Designer.cs">
+      <DependentUpon>StF1M1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StF1M2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StF1M2.Designer.cs">
+      <DependentUpon>StF1M2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StF1M3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StF1M3.Designer.cs">
+      <DependentUpon>StF1M3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StF1M4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StF1M4.Designer.cs">
+      <DependentUpon>StF1M4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StF1M5.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StF1M5.Designer.cs">
+      <DependentUpon>StF1M5.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StF1M6.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StF1M6.Designer.cs">
+      <DependentUpon>StF1M6.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StF1M7.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StF1M7.Designer.cs">
+      <DependentUpon>StF1M7.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StF1M8.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StF1M8.Designer.cs">
+      <DependentUpon>StF1M8.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StF2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StF2.Designer.cs">
+      <DependentUpon>StF2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StF2M1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StF2M1.Designer.cs">
+      <DependentUpon>StF2M1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StF2M2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StF2M2.Designer.cs">
+      <DependentUpon>StF2M2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StF2M3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StF2M3.Designer.cs">
+      <DependentUpon>StF2M3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StF2M4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StF2M4.Designer.cs">
+      <DependentUpon>StF2M4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StF2M5.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StF2M5.Designer.cs">
+      <DependentUpon>StF2M5.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StF3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StF3.Designer.cs">
+      <DependentUpon>StF3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StF3M1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StF3M1.Designer.cs">
+      <DependentUpon>StF3M1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StF3M2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StF3M2.Designer.cs">
+      <DependentUpon>StF3M2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StF3M3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StF3M3.Designer.cs">
+      <DependentUpon>StF3M3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\FacultyForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\FacultyForm.Designer.cs">
+      <DependentUpon>FacultyForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StF3M4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StF3M4.Designer.cs">
+      <DependentUpon>StF3M4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StF3M5.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StF3M5.Designer.cs">
+      <DependentUpon>StF3M5.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\StudentForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\StudentForm.Designer.cs">
+      <DependentUpon>StudentForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF1M1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF1M1.Designer.cs">
+      <DependentUpon>AF1M1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF1M2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF1M2.Designer.cs">
+      <DependentUpon>AF1M2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF1M3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF1M3.Designer.cs">
+      <DependentUpon>AF1M3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF1M4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF1M4.Designer.cs">
+      <DependentUpon>AF1M4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF2M1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF2M1.Designer.cs">
+      <DependentUpon>AF2M1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF2M2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF2M2.Designer.cs">
+      <DependentUpon>AF2M2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF2M3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF2M3.Designer.cs">
+      <DependentUpon>AF2M3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF2M4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF2M4.Designer.cs">
+      <DependentUpon>AF2M4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF3M1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF3M1.Designer.cs">
+      <DependentUpon>AF3M1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF3M2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF3M2.Designer.cs">
+      <DependentUpon>AF3M2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF3M3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF3M3.Designer.cs">
+      <DependentUpon>AF3M3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF3M4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF3M4.Designer.cs">
+      <DependentUpon>AF3M4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF4M1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF4M1.Designer.cs">
+      <DependentUpon>AF4M1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF4M2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF4M2.Designer.cs">
+      <DependentUpon>AF4M2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF4M3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF4M3.Designer.cs">
+      <DependentUpon>AF4M3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF4M4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF4M4.Designer.cs">
+      <DependentUpon>AF4M4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF5M1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF5M1.Designer.cs">
+      <DependentUpon>AF5M1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF5M2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF5M2.Designer.cs">
+      <DependentUpon>AF5M2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF5M3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF5M3.Designer.cs">
+      <DependentUpon>AF5M3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF5M4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF5M4.Designer.cs">
+      <DependentUpon>AF5M4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SF1M1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\SF1M1.Designer.cs">
+      <DependentUpon>SF1M1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SF1M2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\SF1M2.Designer.cs">
+      <DependentUpon>SF1M2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\SF1M3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\SF1M3.Designer.cs">
+      <DependentUpon>SF1M3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF6M6.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF6M6.Designer.cs">
+      <DependentUpon>AF6M6.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF7M1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF7M1.Designer.cs">
+      <DependentUpon>AF7M1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF7M2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF7M2.Designer.cs">
+      <DependentUpon>AF7M2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF7M3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF7M3.Designer.cs">
+      <DependentUpon>AF7M3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF7M4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF7M4.Designer.cs">
+      <DependentUpon>AF7M4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF8M1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF8M1.Designer.cs">
+      <DependentUpon>AF8M1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF8M2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF8M2.Designer.cs">
+      <DependentUpon>AF8M2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF8M3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF8M3.Designer.cs">
+      <DependentUpon>AF8M3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AF8M4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AF8M4.Designer.cs">
+      <DependentUpon>AF8M4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\MainForm.Designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\AdminForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\AdminForm.Designer.cs">
+      <DependentUpon>AdminForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="BL\Role.cs" />
+    <Compile Include="BL\Venue.cs" />
+    <Compile Include="BL\VenueAllocation.cs" />
+    <Compile Include="UI\Login.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Login.Designer.cs">
+      <DependentUpon>Login.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UI\Signup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\Signup.Designer.cs">
+      <DependentUpon>Signup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BL\User.cs" />
+    <Compile Include="UI\UserRoles.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\UserRoles.Designer.cs">
+      <DependentUpon>UserRoles.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Reports\Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Form2.resx">
+      <DependentUpon>Form2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Form3.resx">
+      <DependentUpon>Form3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Form4.resx">
+      <DependentUpon>Form4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Form5.resx">
+      <DependentUpon>Form5.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Report1.rdlc" />
+    <EmbeddedResource Include="Reports\Report2.rdlc" />
+    <EmbeddedResource Include="Reports\Report3.rdlc" />
+    <EmbeddedResource Include="Reports\Report4.rdlc" />
+    <EmbeddedResource Include="Reports\Report5.rdlc" />
+    <EmbeddedResource Include="UI\AF1.resx">
+      <DependentUpon>AF1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF2.resx">
+      <DependentUpon>AF2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF2M5.resx">
+      <DependentUpon>AF2M5.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF3.resx">
+      <DependentUpon>AF3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF4.resx">
+      <DependentUpon>AF4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF5.resx">
+      <DependentUpon>AF5.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF6.resx">
+      <DependentUpon>AF6.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF6M1.resx">
+      <DependentUpon>AF6M1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF6M2.resx">
+      <DependentUpon>AF6M2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF6M3.resx">
+      <DependentUpon>AF6M3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF6M4.resx">
+      <DependentUpon>AF6M4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF6M5.resx">
+      <DependentUpon>AF6M5.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF7.resx">
+      <DependentUpon>AF7.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF8.resx">
+      <DependentUpon>AF8.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF9.resx">
+      <DependentUpon>AF9.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FF1.resx">
+      <DependentUpon>FF1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FF1M1.resx">
+      <DependentUpon>FF1M1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FF1M2.resx">
+      <DependentUpon>FF1M2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FF1M3.resx">
+      <DependentUpon>FF1M3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FF1M4.resx">
+      <DependentUpon>FF1M4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FF1M5.resx">
+      <DependentUpon>FF1M5.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FF1M6.resx">
+      <DependentUpon>FF1M6.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FF1M7.resx">
+      <DependentUpon>FF1M7.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FF1M8.resx">
+      <DependentUpon>FF1M8.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FF3.resx">
+      <DependentUpon>FF3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FF3M1.resx">
+      <DependentUpon>FF3M1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FF3M2.resx">
+      <DependentUpon>FF3M2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FF3M3.resx">
+      <DependentUpon>FF3M3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FF3M4.resx">
+      <DependentUpon>FF3M4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FF3M5.resx">
+      <DependentUpon>FF3M5.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\SF1.resx">
+      <DependentUpon>SF1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\SF2.resx">
+      <DependentUpon>SF2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\SF2M1.resx">
+      <DependentUpon>SF2M1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\SF2M2.resx">
+      <DependentUpon>SF2M2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\SF2M3.resx">
+      <DependentUpon>SF2M3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\SF2M4.resx">
+      <DependentUpon>SF2M4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\SF3.resx">
+      <DependentUpon>SF3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\SF3M1.resx">
+      <DependentUpon>SF3M1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\SF3M2.resx">
+      <DependentUpon>SF3M2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\SF3M3.resx">
+      <DependentUpon>SF3M3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\SF3M4.resx">
+      <DependentUpon>SF3M4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\SponsorForm.resx">
+      <DependentUpon>SponsorForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StF1.resx">
+      <DependentUpon>StF1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StF1M1.resx">
+      <DependentUpon>StF1M1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StF1M2.resx">
+      <DependentUpon>StF1M2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StF1M3.resx">
+      <DependentUpon>StF1M3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StF1M4.resx">
+      <DependentUpon>StF1M4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StF1M5.resx">
+      <DependentUpon>StF1M5.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StF1M6.resx">
+      <DependentUpon>StF1M6.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StF1M7.resx">
+      <DependentUpon>StF1M7.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StF1M8.resx">
+      <DependentUpon>StF1M8.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StF2.resx">
+      <DependentUpon>StF2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StF2M1.resx">
+      <DependentUpon>StF2M1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StF2M2.resx">
+      <DependentUpon>StF2M2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StF2M3.resx">
+      <DependentUpon>StF2M3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StF2M4.resx">
+      <DependentUpon>StF2M4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StF2M5.resx">
+      <DependentUpon>StF2M5.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StF3.resx">
+      <DependentUpon>StF3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StF3M1.resx">
+      <DependentUpon>StF3M1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StF3M2.resx">
+      <DependentUpon>StF3M2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StF3M3.resx">
+      <DependentUpon>StF3M3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\FacultyForm.resx">
+      <DependentUpon>FacultyForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StF3M4.resx">
+      <DependentUpon>StF3M4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StF3M5.resx">
+      <DependentUpon>StF3M5.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\StudentForm.resx">
+      <DependentUpon>StudentForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF1M1.resx">
+      <DependentUpon>AF1M1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF1M2.resx">
+      <DependentUpon>AF1M2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF1M3.resx">
+      <DependentUpon>AF1M3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF1M4.resx">
+      <DependentUpon>AF1M4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF2M1.resx">
+      <DependentUpon>AF2M1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF2M2.resx">
+      <DependentUpon>AF2M2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF2M3.resx">
+      <DependentUpon>AF2M3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF2M4.resx">
+      <DependentUpon>AF2M4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF3M1.resx">
+      <DependentUpon>AF3M1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF3M2.resx">
+      <DependentUpon>AF3M2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF3M3.resx">
+      <DependentUpon>AF3M3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF3M4.resx">
+      <DependentUpon>AF3M4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF4M1.resx">
+      <DependentUpon>AF4M1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF4M2.resx">
+      <DependentUpon>AF4M2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF4M3.resx">
+      <DependentUpon>AF4M3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF4M4.resx">
+      <DependentUpon>AF4M4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF5M1.resx">
+      <DependentUpon>AF5M1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF5M2.resx">
+      <DependentUpon>AF5M2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF5M3.resx">
+      <DependentUpon>AF5M3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF5M4.resx">
+      <DependentUpon>AF5M4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\SF1M1.resx">
+      <DependentUpon>SF1M1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\SF1M2.resx">
+      <DependentUpon>SF1M2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\SF1M3.resx">
+      <DependentUpon>SF1M3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF6M6.resx">
+      <DependentUpon>AF6M6.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF7M1.resx">
+      <DependentUpon>AF7M1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF7M2.resx">
+      <DependentUpon>AF7M2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF7M3.resx">
+      <DependentUpon>AF7M3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF7M4.resx">
+      <DependentUpon>AF7M4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF8M1.resx">
+      <DependentUpon>AF8M1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF8M2.resx">
+      <DependentUpon>AF8M2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF8M3.resx">
+      <DependentUpon>AF8M3.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AF8M4.resx">
+      <DependentUpon>AF8M4.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\AdminForm.resx">
+      <DependentUpon>AdminForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="UI\Login.resx">
+      <DependentUpon>Login.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\Signup.resx">
+      <DependentUpon>Signup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\UserRoles.resx">
+      <DependentUpon>UserRoles.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\DataSources\Committee.datasource" />
+    <None Include="Properties\DataSources\Committe_Member.datasource" />
+    <None Include="Properties\DataSources\DbMid.BL.CommitteeReport.datasource" />
+    <None Include="Properties\DataSources\DbMid.BL.EventCategories.datasource" />
+    <None Include="Properties\DataSources\DbMid.BL.EventReport.datasource" />
+    <None Include="Properties\DataSources\DbMid.BL.Event_Participant.datasource" />
+    <None Include="Properties\DataSources\DbMid.BL.Event_Results.datasource" />
+    <None Include="Properties\DataSources\DbMid.BL.ExpenseReport.datasource" />
+    <None Include="Properties\DataSources\DbMid.BL.Finance.datasource" />
+    <None Include="Properties\DataSources\DbMid.BL.IncomeReport.datasource" />
+    <None Include="Properties\DataSources\DbMid.BL.LookUp.datasource" />
+    <None Include="Properties\DataSources\DbMid.BL.Participant.datasource" />
+    <None Include="Properties\DataSources\DbMid.BL.ParticipantReport.datasource" />
+    <None Include="Properties\DataSources\DbMid.BL.ProfitLossReport.datasource" />
+    <None Include="Properties\DataSources\DbMid.BL.ResultReport.datasource" />
+    <None Include="Properties\DataSources\DbMid.Properties.Resources.datasource" />
+    <None Include="Properties\DataSources\DbMid.Properties.Settings.datasource" />
+    <None Include="Properties\DataSources\Duty.datasource" />
+    <None Include="Properties\DataSources\DutyStatus.datasource" />
+    <None Include="Properties\DataSources\Edition.datasource" />
+    <None Include="Properties\DataSources\Edition1.datasource" />
+    <None Include="Properties\DataSources\Event.datasource" />
+    <None Include="Properties\DataSources\Role.datasource" />
+    <None Include="Properties\DataSources\Sponsor.datasource" />
+    <None Include="Properties\DataSources\Status.datasource" />
+    <None Include="Properties\DataSources\Team.datasource" />
+    <None Include="Properties\DataSources\Team_Participant.datasource" />
+    <None Include="Properties\DataSources\Vendor.datasource" />
+    <None Include="Properties\DataSources\Venue.datasource" />
+    <None Include="Properties\DataSources\VenueAllocation.datasource" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="SqlServerTypes\readme.htm" />
+    <Content Include="SqlServerTypes\x64\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x64\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\msvcr120.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="SqlServerTypes\x86\SqlServerSpatial140.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
